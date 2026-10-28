@@ -1,0 +1,223 @@
+{
+  "name": "remote-root",
+  "displayName": "Remote Root",
+  "description": "Seamlessly edit, save, and manage files with sudo/root permissions over Remote - SSH.",
+  "version": "0.1.0",
+  "publisher": "rezbouchabou",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "icon": "icon.png",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "remote-ssh",
+    "remote",
+    "ssh",
+    "root",
+    "sudo",
+    "ownership",
+    "permissions",
+    "file-management"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rezbouchabou/remote-root"
+  },
+  "bugs": {
+    "url": "https://github.com/rezbouchabou/remote-root/issues"
+  },
+  "homepage": "https://github.com/rezbouchabou/remote-root#readme",
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Remote Root",
+      "properties": {
+        "remote-root.command": {
+          "type": "string",
+          "default": "sudo",
+          "description": "Executable used for privilege escalation on the remote host. The extension sends passwords through stdin using sudo's -S option; set an executable name or absolute path only (default: sudo)."
+        },
+        "remote-root.timeout": {
+          "type": "number",
+          "default": 60,
+          "minimum": 10,
+          "maximum": 300,
+          "description": "Timeout in seconds for sudo operations (10-300 seconds)."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "remote-root.saveFile",
+        "title": "Save as Root",
+        "category": "Remote Root",
+        "icon": "$(save)"
+      },
+      {
+        "command": "remote-root.saveFileAsUser",
+        "title": "Save as User...",
+        "category": "Remote Root",
+        "icon": "$(save-as)"
+      },
+      {
+        "command": "remote-root.newFile",
+        "title": "New File as Root...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.newFileAsUser",
+        "title": "New File as User...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.newFolder",
+        "title": "New Folder as Root...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.newFolderAsUser",
+        "title": "New Folder as User...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.chmod",
+        "title": "Change Permissions...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.chown",
+        "title": "Change Ownership...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.compress",
+        "title": "Compress to Archive...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.extract",
+        "title": "Extract Archive...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.move",
+        "title": "Move as Root...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.rename",
+        "title": "Rename as Root...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.delete",
+        "title": "Delete as Root",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.checkSudo",
+        "title": "Check Sudo Access",
+        "category": "Remote Root"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "remote-root.saveFile",
+        "key": "ctrl+shift+alt+s",
+        "mac": "cmd+shift+alt+s",
+        "when": "resourceScheme == file"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "remote-root.saveFile",
+          "group": "navigation@1",
+          "when": "resourceScheme == file",
+          "icon": "$(save)"
+        },
+        {
+          "command": "remote-root.saveFileAsUser",
+          "group": "navigation@2",
+          "when": "resourceScheme == file",
+          "icon": "$(save-as)"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "remote-root.saveFile",
+          "group": "1_modification@1",
+          "when": "resourceScheme == file",
+          "icon": "$(save)"
+        },
+        {
+          "command": "remote-root.saveFileAsUser",
+          "group": "1_modification@2",
+          "when": "resourceScheme == file",
+          "icon": "$(save-as)"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "remote-root.newFile",
+          "when": "explorerResourceIsFolder",
+          "group": "7_modification@1"
+        },
+        {
+          "command": "remote-root.newFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "7_modification@2"
+        },
+        {
+          "command": "remote-root.newFileAsUser",
+          "when": "explorerResourceIsFolder",
+          "group": "7_modification@3"
+        },
+        {
+          "command": "remote-root.newFolderAsUser",
+          "when": "explorerResourceIsFolder",
+          "group": "7_modification@4"
+        },
+        {
+          "command": "remote-root.chmod",
+          "group": "7_modification@5"
+        },
+        {
+          "command": "remote-root.chown",
+          "group": "7_modification@6"
+        },
+        {
+          "command": "remote-root.compress",
+          "group": "7_modification@7"
+        },
+        {
+          "command": "remote-root.extract",
+          "group": "7_modification@8",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /\\.(zip|7z|rar|tar|gz|tgz|bz2|tbz2|xz|txz|zst|tzst|lzma)$/i"
+        },
+        {
+          "command": "remote-root.move",
+          "group": "7_modification@9"
+        },
+        {
+          "command": "remote-root.rename",
+          "group": "7_modification@10"
+        },
+        {
+          "command": "remote-root.delete",
+          "group": "7_modification@11"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0"
+  }
+}
