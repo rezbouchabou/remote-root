@@ -1,8 +1,8 @@
 {
   "name": "remote-root",
   "displayName": "Remote Root",
-  "description": "Seamlessly edit, save, and manage files with sudo/root permissions over Remote - SSH.",
-  "version": "0.1.0",
+  "description": "Seamlessly create, edit, save, and manage files with sudo/root permissions over Remote - SSH.",
+  "version": "0.2.0",
   "publisher": "rezbouchabou",
   "license": "MIT",
   "engines": {
@@ -21,8 +21,11 @@
     "ssh",
     "root",
     "sudo",
+    "chown",
+    "chmod",
     "ownership",
     "permissions",
+    "attributes",
     "file-management"
   ],
   "repository": {
@@ -33,9 +36,17 @@
     "url": "https://github.com/rezbouchabou/remote-root/issues"
   },
   "homepage": "https://github.com/rezbouchabou/remote-root#readme",
-  "activationEvents": [],
+  "activationEvents": [
+    "onFileSystem:remote-root"
+  ],
   "main": "./extension.js",
   "contributes": {
+    "submenus": [
+      {
+        "id": "remote-root.explorerMenu",
+        "label": "Remote Root"
+      }
+    ],
     "configuration": {
       "title": "Remote Root",
       "properties": {
@@ -54,6 +65,16 @@
       }
     },
     "commands": [
+      {
+        "command": "remote-root.open",
+        "title": "Open as Root...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.openAsUser",
+        "title": "Open as User...",
+        "category": "Remote Root"
+      },
       {
         "command": "remote-root.saveFile",
         "title": "Save as Root",
@@ -97,6 +118,26 @@
         "category": "Remote Root"
       },
       {
+        "command": "remote-root.chattr",
+        "title": "Change Attributes...",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.cut",
+        "title": "Cut as Root",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.copy",
+        "title": "Copy as Root",
+        "category": "Remote Root"
+      },
+      {
+        "command": "remote-root.paste",
+        "title": "Paste as Root",
+        "category": "Remote Root"
+      },
+      {
         "command": "remote-root.compress",
         "title": "Compress to Archive...",
         "category": "Remote Root"
@@ -122,7 +163,7 @@
         "category": "Remote Root"
       },
       {
-        "command": "remote-root.checkSudo",
+        "command": "remote-root.sudo",
         "title": "Check Sudo Access",
         "category": "Remote Root"
       }
@@ -132,7 +173,7 @@
         "command": "remote-root.saveFile",
         "key": "ctrl+shift+alt+s",
         "mac": "cmd+shift+alt+s",
-        "when": "resourceScheme == file"
+        "when": "resourceScheme == file || resourceScheme == remote-root"
       }
     ],
     "menus": {
@@ -140,13 +181,13 @@
         {
           "command": "remote-root.saveFile",
           "group": "navigation@1",
-          "when": "resourceScheme == file",
+          "when": "resourceScheme == file || resourceScheme == remote-root",
           "icon": "$(save)"
         },
         {
           "command": "remote-root.saveFileAsUser",
           "group": "navigation@2",
-          "when": "resourceScheme == file",
+          "when": "resourceScheme == file || resourceScheme == remote-root",
           "icon": "$(save-as)"
         }
       ],
@@ -154,65 +195,102 @@
         {
           "command": "remote-root.saveFile",
           "group": "1_modification@1",
-          "when": "resourceScheme == file",
+          "when": "resourceScheme == file || resourceScheme == remote-root",
           "icon": "$(save)"
         },
         {
           "command": "remote-root.saveFileAsUser",
           "group": "1_modification@2",
-          "when": "resourceScheme == file",
+          "when": "resourceScheme == file || resourceScheme == remote-root",
           "icon": "$(save-as)"
         }
       ],
       "explorer/context": [
         {
+          "submenu": "remote-root.explorerMenu",
+          "group": "7_modification"
+        }
+      ],
+      "remote-root.explorerMenu": [
+        {
+          "command": "remote-root.open",
+          "group": "1_open@1"
+        },
+        {
+          "command": "remote-root.openAsUser",
+          "group": "1_open@2"
+        },
+        {
           "command": "remote-root.newFile",
           "when": "explorerResourceIsFolder",
-          "group": "7_modification@1"
+          "group": "1_new@1"
         },
         {
           "command": "remote-root.newFolder",
           "when": "explorerResourceIsFolder",
-          "group": "7_modification@2"
+          "group": "1_new@2"
         },
         {
           "command": "remote-root.newFileAsUser",
           "when": "explorerResourceIsFolder",
-          "group": "7_modification@3"
+          "group": "1_new@3"
         },
         {
           "command": "remote-root.newFolderAsUser",
           "when": "explorerResourceIsFolder",
-          "group": "7_modification@4"
+          "group": "1_new@4"
         },
         {
           "command": "remote-root.chmod",
-          "group": "7_modification@5"
+          "group": "2_modification_perms@1"
         },
         {
           "command": "remote-root.chown",
-          "group": "7_modification@6"
+          "group": "2_modification_perms@2"
+        },
+        {
+          "command": "remote-root.chattr",
+          "group": "2_modification_perms@3"
+        },
+        {
+          "command": "remote-root.cut",
+          "group": "3_clipboard@1"
+        },
+        {
+          "command": "remote-root.copy",
+          "group": "3_clipboard@2"
+        },
+        {
+          "command": "remote-root.paste",
+          "when": "explorerResourceIsFolder && remote-root.clipboardHasItems",
+          "group": "3_clipboard@3"
         },
         {
           "command": "remote-root.compress",
-          "group": "7_modification@7"
+          "group": "2_modification_archive@3"
         },
         {
           "command": "remote-root.extract",
-          "group": "7_modification@8",
+          "group": "2_modification_archive@4",
           "when": "!explorerResourceIsFolder && resourceExtname =~ /\\.(zip|7z|rar|tar|gz|tgz|bz2|tbz2|xz|txz|zst|tzst|lzma)$/i"
         },
         {
           "command": "remote-root.move",
-          "group": "7_modification@9"
+          "group": "3_modification_move@5"
         },
         {
           "command": "remote-root.rename",
-          "group": "7_modification@10"
+          "group": "3_modification_move@6"
         },
         {
           "command": "remote-root.delete",
-          "group": "7_modification@11"
+          "group": "3_modification_move@7"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "remote-root.paste",
+          "when": "remote-root.clipboardHasItems"
         }
       ]
     }
