@@ -2,7 +2,7 @@
   "name": "remote-root",
   "displayName": "Remote Root",
   "description": "Seamlessly create, edit, save, and manage files with sudo/root permissions over Remote - SSH.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "rezbouchabou",
   "license": "MIT",
   "engines": {
@@ -26,7 +26,10 @@
     "ownership",
     "permissions",
     "attributes",
-    "file-management"
+    "file-management",
+    "grok-build",
+    "cursor",
+    "vscode"
   ],
   "repository": {
     "type": "git",

@@ -1,12 +1,12 @@
-# Remote Root for VS Code
+# Remote Root for VS Code and Grok Build (Cursor)
 
-**Remote Root** integrates seamlessly with the **Remote - SSH** extension to create, edit, save, and manage remote files and directories requiring elevated (`sudo`/`root`) permissions.
+**Remote Root** integrates seamlessly with the **Remote - SSH** extension to create, edit, save, and manage remote files and directories requiring elevated (`sudo`/`root`) permissions. It can also be used locally on your own machine.
 
 <img width="auto" height="auto" alt="" src="https://github.com/user-attachments/assets/c5743e19-9be3-4bb7-a08c-f1a4d6e0eadb" />
 
 ## Requirements
 
-- **VS Code** with the official **Remote - SSH** extension connected to a remote Linux or macOS host.
+- **VS Code** or **Grok Build (Cursor)** with the official **Remote - SSH** extension connected to a remote Linux or macOS host.
 - A remote user account with `sudo` access for target operations.
 - System utilities installed on the remote machine for specialized features (e.g., `zip`, `unzip`, `7z`, `rar`, `unrar`, `xz`, `zstd`, `lzma`). Attribute changes require Linux and `chattr`.
 
