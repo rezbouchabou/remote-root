@@ -1,8 +1,17 @@
+<div align="center">
+
+<img src="icon.png" alt="Remote Root logo" width="128" height="128" />
+
 # Remote Root for VS Code and Grok Build (Cursor)
 
 **Remote Root** integrates seamlessly with the **Remote - SSH** extension to create, edit, save, and manage remote files and directories requiring elevated (`sudo`/`root`) permissions. It can also be used locally on your own machine.
 
-<img width="auto" height="auto" alt="" src="https://github.com/user-attachments/assets/c5743e19-9be3-4bb7-a08c-f1a4d6e0eadb" />
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=rezbouchabou.remote-root)
+[![Open VSX](https://img.shields.io/badge/Grok%20Build-Open%20VSX-C160EF)](https://open-vsx.org/extension/rezbouchabou/remote-root)
+
+<img src="https://github.com/user-attachments/assets/c5743e19-9be3-4bb7-a08c-f1a4d6e0eadb" alt="Remote Root screenshot" />
+
+</div>
 
 ## Requirements
 
